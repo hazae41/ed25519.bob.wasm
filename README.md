@@ -23,6 +23,20 @@ Deploy it with [Turbo](https://github.com/hazae41/turbo)
 Ensure your target module function accepts a session (packref) as its first parameter, subsequent parameters can be anything you want
 
 ```tsx
+import { tupleref, console } from "@hazae41/stdbob"
+
+export function example(session: tupleref): bool {
+  const caller = addresses.get(session)
+
+  console.log(caller)
+
+  return true
+}
+```
+
+And use the standard address computation
+
+```tsx
 import { blobs, modules, tupleref, tuples, sha256, textref, texts } from "@hazae41/stdbob"
 
 namespace addresses {
@@ -39,14 +53,6 @@ namespace addresses {
     return blobs.toBase16(sha256.digest(blobs.encode(session)))
   }
 
-}
-
-export function test(session: packref): bool {
-  const caller = addresses.get(session)
-
-  console.log(caller)
-
-  return true
 }
 ```
 
