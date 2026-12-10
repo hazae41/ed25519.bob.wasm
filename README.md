@@ -1,6 +1,6 @@
 # Ed25519
 
-Use accounts with Ed25519 signatures and incrementing nonce
+Ed25519 accounts with incrementing nonce for Bobine
 
 ```
 4ec8489336ba6ddcc65836b260fe350fb74b3669948b1347c78f1219d7437922
