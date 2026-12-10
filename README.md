@@ -25,12 +25,12 @@ Ensure your target module function accepts a session (tupleref) as its first par
 ```tsx
 import { tupleref, console } from "@hazae41/stdbob"
 
-export function example(session: tupleref): bool {
+export function whoami(session: tupleref): textref {
   const caller = addresses.get(session)
 
   console.log(caller)
 
-  return true
+  return caller
 }
 ```
 
