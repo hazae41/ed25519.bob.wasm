@@ -2,8 +2,8 @@
 
 Use accounts with Ed25519 signatures and incrementing nonce
 
-```tsx
-713915c6280a3d9bd6c580febfff0736eb1d86e380184288f6158eea18032090
+```
+4ec8489336ba6ddcc65836b260fe350fb74b3669948b1347c78f1219d7437922
 ```
 
 ## Development
