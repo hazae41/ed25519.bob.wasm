@@ -20,7 +20,7 @@ Deploy it with [Turbo](https://github.com/hazae41/turbo)
 
 ### Server-side module
 
-Ensure your target module function accepts a session (packref) as its first parameter, subsequent parameters can be anything you want
+Ensure your target module function accepts a session (tupleref) as its first parameter, subsequent parameters can be anything you want
 
 ```tsx
 import { tupleref, console } from "@hazae41/stdbob"
