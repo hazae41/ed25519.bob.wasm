@@ -21,7 +21,7 @@ namespace nonces {
 
 const sessions = new Set<usize>()
 
-export function check(session: externref): bool {
+export function check(session: tupleref): bool {
   return sessions.has(pointers.numerize(session))
 }
 

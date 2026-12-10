@@ -27,11 +27,11 @@ import { blobs, modules, tupleref, tuples, sha256, textref, texts } from "@hazae
 
 namespace addresses {
 
-  export function verify(session: packref): textref {
+  export function get(session: tupleref): textref {
     const module = wraps.unwrap<textref>(tuples.get(session, 0))
 
-    if (!wraps.unwrap<bool>(modules.call(module, texts.fromString("verify"), tuples.create1(session))))
-      throw new Error()
+    if (!wraps.unwrap<bool>(modules.call(module, texts.fromString("check"), tuples.create1(session))))
+      throw new Error("Invalid session")
 
     if (tuples.length(session) === 1)
       return module
@@ -42,7 +42,7 @@ namespace addresses {
 }
 
 export function test(session: packref): bool {
-  const caller = addresses.verify(session)
+  const caller = addresses.get(session)
 
   console.log(caller)
 
