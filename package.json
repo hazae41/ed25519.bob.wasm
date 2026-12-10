@@ -1,0 +1,13 @@
+{
+  "type": "module",
+  "scripts": {
+    "prepack": "rm -rf ./out && npm run prepack:asc && npm run prepack:tsc",
+    "prepack:asc": "deno x asc ./src/mod.ts -o ./out/mod.wasm --runtime stub --enable reference-types --use abort=node_modules/@hazae41/stdbob/src/mods/abort/mod/abort",
+    "prepack:tsc": "deno x tsc ./src/mod.ts --outDir ./out --ignoreConfig --noCheck --declaration --emitDeclarationOnly"
+  },
+  "devDependencies": {
+    "@hazae41/stdbob": "^0.1.14",
+    "assemblyscript": "^0.28.21",
+    "typescript": "^7.0.2"
+  }
+}
