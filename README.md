@@ -27,7 +27,7 @@ import { blobs, modules, tupleref, tuples, sha256, textref, texts } from "@hazae
 
 namespace addresses {
 
-  export function get(session: tupleref): textref {
+  export function get(session: tupleref): blobref {
     const module = wraps.unwrap<textref>(tuples.get(session, 0))
 
     if (!wraps.unwrap<bool>(modules.call(module, texts.fromString("check"), tuples.create1(session))))
@@ -36,7 +36,7 @@ namespace addresses {
     if (tuples.length(session) === 1)
       return module
 
-    return blobs.toBase16(sha256.digest(blobs.encode(session)))
+    return sha256.digest(blobs.encode(session))
   }
 
 }
@@ -44,7 +44,7 @@ namespace addresses {
 export function test(session: packref): bool {
   const caller = addresses.get(session)
 
-  console.log(caller)
+  console.log(blobs.toBase16(caller))
 
   return true
 }
